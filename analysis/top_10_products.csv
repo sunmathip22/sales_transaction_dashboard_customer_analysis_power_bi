@@ -1,0 +1,11 @@
+Product_ID,Product_Name,Product_Category,Transactions,Units_Sold,Total_Sales,Share_Pct,Total_Profit,Profit_Margin_Pct,Rank
+P001,AeroBook 14 Laptop,Electronics,740,1644,1387591.65,16.85,235680.81,16.98,1
+P002,ProBook 16 Laptop,Electronics,499,1114,1349981.11,16.4,252229.16,18.68,2
+P003,EdgeTab 11 Tablet,Electronics,675,1449,680055.12,8.26,100912.71,14.84,3
+P010,Standing Desk,Furniture,474,903,594699.23,7.22,119822.42,20.15,4
+P011,Meeting Table,Furniture,337,632,537883.34,6.53,84180.26,15.65,5
+P004,Vision 27 Monitor,Electronics,676,1500,462904.46,5.62,90882.91,19.63,6
+P009,Office Chair Pro,Furniture,587,1047,439080.79,5.33,96145.53,21.9,7
+P015,Printer Plus,Office Supplies,466,970,256136.72,3.11,35880.23,14.01,8
+P022,Air Purifier,Appliances,396,785,237303.16,2.88,51332.04,21.63,9
+P014,Filing Cabinet,Furniture,516,965,223847.76,2.72,55780.46,24.92,10

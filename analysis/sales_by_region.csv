@@ -1,0 +1,12 @@
+Country,Region,Transactions,Total_Orders,Total_Sales,Share_Pct,Total_Profit,Profit_Margin_Pct,Rank
+United Kingdom,England,2974,2870,1326891.54,16.11,269790.34,20.33,1
+United States,Northeast,2170,2119,1010755.5,12.28,201411.28,19.93,2
+United States,West,2147,2077,992310.33,12.05,200950.05,20.25,3
+United States,South,1655,1624,760346.85,9.23,154539.86,20.32,4
+United States,Midwest,1554,1525,740473.12,8.99,142699.05,19.27,5
+France,Île-de-France,1581,1557,725734.88,8.81,144662.55,19.93,6
+Canada,Ontario,1562,1536,682772.22,8.29,135187.48,19.8,7
+Germany,Bavaria,1224,1211,583796.46,7.09,113943.02,19.52,8
+Canada,British Columbia,1118,1103,516737.93,6.28,105606.23,20.44,9
+Australia,New South Wales,1113,1097,512876.23,6.23,101048.71,19.7,10
+Germany,North Rhine-Westphalia,902,893,381395.54,4.63,75600.83,19.82,11

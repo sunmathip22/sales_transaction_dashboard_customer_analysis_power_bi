@@ -1,0 +1,5 @@
+Customer_Gender,Transactions,Total_Orders,Total_Customers,Total_Sales,Share_Pct,Total_Cost,Total_Profit,Profit_Margin_Pct,AOV,Return_Rate_Pct,Rank
+Female,8794,7910,2416,3992094.43,48.48,3198005.48,795568.3,19.93,504.69,10.27,1
+Male,8495,7684,2305,3957323.86,48.06,3165037.3,792464.62,20.03,515.01,10.51,2
+Non-binary,549,544,155,225078.94,2.73,179407.44,45756.62,20.33,413.75,12.2,3
+Unknown,162,162,161,59593.37,0.72,47937.97,11649.86,19.55,367.86,6.17,4

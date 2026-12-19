@@ -1,0 +1,5 @@
+Shipping_Method,Transactions,Avg_Delivery_Days,Median_Delivery_Days,Max_Delivery_Days,Total_Sales,Return_Rate_Pct
+Standard,7735,4.53,5.0,10.0,3639937.61,10.64
+Pickup,6939,0.0,0.0,0.0,2997592.73,10.04
+Express,2377,1.85,1.0,7.0,1139896.55,10.18
+Next Day,949,1.37,1.0,6.0,456663.71,11.7

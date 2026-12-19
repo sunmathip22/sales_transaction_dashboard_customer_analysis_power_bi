@@ -1,0 +1,13 @@
+Store_ID,Store_Name,Country,Region,City,Transactions,Total_Orders,Total_Sales,Share_Pct,Total_Profit,Profit_Margin_Pct,Return_Rate_Pct,Rank
+NYC-01,New York Central,United States,Northeast,New York,2170,2119,1010755.5,12.28,201411.28,19.93,11.24,1
+LA-01,Los Angeles Downtown,United States,West,Los Angeles,2147,2077,992310.33,12.05,200950.05,20.25,9.18,2
+LON-01,London City,United Kingdom,England,London,1763,1729,840456.08,10.21,170383.05,20.27,9.98,3
+AUS-01,Austin Business,United States,South,Austin,1655,1624,760346.85,9.23,154539.86,20.32,10.33,4
+CHI-01,Chicago Loop,United States,Midwest,Chicago,1554,1525,740473.12,8.99,142699.05,19.27,11.78,5
+PAR-01,Paris Central,France,Île-de-France,Paris,1581,1557,725734.88,8.81,144662.55,19.93,10.12,6
+TOR-01,Toronto Central,Canada,Ontario,Toronto,1562,1536,682772.22,8.29,135187.48,19.8,10.56,7
+MUC-01,Munich Zentrum,Germany,Bavaria,Munich,1224,1211,583796.46,7.09,113943.02,19.52,10.05,8
+VAN-01,Vancouver West,Canada,British Columbia,Vancouver,1118,1103,516737.93,6.28,105606.23,20.44,10.29,9
+SYD-01,Sydney CBD,Australia,New South Wales,Sydney,1113,1097,512876.23,6.23,101048.71,19.7,11.14,10
+MAN-01,Manchester North,United Kingdom,England,Manchester,1211,1189,486435.46,5.91,99407.29,20.44,10.32,11
+COL-01,Cologne Business,Germany,North Rhine-Westphalia,Cologne,902,893,381395.54,4.63,75600.83,19.82,9.98,12

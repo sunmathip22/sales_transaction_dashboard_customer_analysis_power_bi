@@ -1,0 +1,5 @@
+Product_Category,Transactions,Total_Orders,Total_Customers,Total_Sales,Share_Pct,Total_Cost,Total_Profit,Profit_Margin_Pct,AOV,Return_Rate_Pct,Rank
+Electronics,8188,7432,3716,4922081.42,59.78,3971325.41,952110.92,19.34,662.28,10.37,1
+Furniture,3303,3165,2250,1986144.85,24.12,1566279.71,420015.02,21.15,627.53,10.2,2
+Office Supplies,4524,4267,2752,741774.85,9.01,597005.56,144728.13,19.51,173.84,9.92,3
+Appliances,1985,1936,1552,584089.48,7.09,455777.51,128585.33,22.01,301.7,11.99,4

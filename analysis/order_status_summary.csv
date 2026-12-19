@@ -1,0 +1,6 @@
+Order_Status,Transactions,Transaction_Share_Pct,Total_Orders,Total_Sales,Sales_Share_Pct,Total_Profit,Is_Lost_Revenue
+Completed,11536,64.09,10056,5259013.44,63.87,1057539.13,False
+Shipped,2554,14.19,2478,1194674.77,14.51,232276.34,False
+Returned,1597,8.87,1570,711969.75,8.65,142411.34,True
+Processing,1420,7.89,1403,675083.07,8.2,133795.05,False
+Cancelled,893,4.96,884,393349.57,4.78,79417.54,True

@@ -1,0 +1,25 @@
+Sales_Channel,Customer_Segment,Total_Sales,Total_Orders,Total_Profit
+B2B Portal,Consumer,979715.29,923,190042.01
+B2B Portal,Returning Customer,318320.3,301,65329.58
+B2B Portal,Small Business,305914.71,360,62963.73
+B2B Portal,Corporate,207362.08,251,36931.53
+B2B Portal,New Customer,197174.47,183,40252.47
+B2B Portal,Premium,113012.21,88,24251.16
+Online,Consumer,1401658.69,3520,288511.39
+Online,Small Business,571677.5,1384,115561.04
+Online,Returning Customer,386743.76,1087,79061.3
+Online,Corporate,375770.14,959,71776.09
+Online,New Customer,252543.23,647,49430.52
+Online,Premium,123698.89,367,25473.33
+Phone Order,Consumer,236538.08,630,47653.39
+Phone Order,Small Business,103125.18,278,19903.92
+Phone Order,Returning Customer,71552.75,210,14544.97
+Phone Order,Corporate,69654.77,176,12614.2
+Phone Order,New Customer,45369.65,106,8841.08
+Phone Order,Premium,25069.46,57,4870.15
+Retail Store,Consumer,1048827.33,2678,211453.38
+Retail Store,Small Business,441235.66,1089,89169.89
+Retail Store,Returning Customer,338657.09,842,65173.4
+Retail Store,Corporate,289345.18,691,54351.29
+Retail Store,New Customer,213086.28,505,42755.08
+Retail Store,Premium,118037.9,284,24524.5
