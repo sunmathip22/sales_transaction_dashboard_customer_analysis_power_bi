@@ -1,6 +1,6 @@
 # Sales Transaction Data Analytics Dashboard (2022–2025)
 
-A reproducible, end-to-end Python Business Intelligence project that profiles, cleans, analyzes, visualizes, and validates 2022–2025 retail/B2B sales transaction data, paired with a 5-page interactive **Streamlit** dashboard and complete **Power BI Desktop** build assets (DAX measures, `Dim_Date` model, 5-page blueprint, and theme JSON).
+A reproducible, end-to-end Python Business Intelligence project that profiles, cleans, analyzes, visualizes, and validates 2022–2025 retail/B2B sales transaction data. The interactive **Flask + Chart.js web dashboard** is **complete** (with an optional Streamlit preview), and **Power BI Desktop** preparation assets (`powerbi/`) are included; the final **Power BI (`.pbix`)** file is **still pending**.
 
 ---
 
@@ -22,6 +22,7 @@ A reproducible, end-to-end Python Business Intelligence project that profiles, c
 - **Raw Dataset:** `data/raw/Sales_transactions_2022_2025.csv` (`18,045` raw rows x `36` columns; `2022-01-01` to `2025-12-31`, never modified).
 - **Cleaned Dataset:** `data/cleaned/cleaned_sales_transactions.csv` (`18,000` rows x `43` columns after removing `45` exact duplicate rows and adding calendar/DQ flags).
 - **Python Stack:** `flask`, `pandas`, `numpy`, `matplotlib`, `seaborn`, `plotly`, `streamlit` (optional legacy preview).
+- **Status:** Web dashboard (`app.py`) — **Complete** | Power BI (`.pbix`) — **Pending** (build assets ready in `powerbi/`).
 - **BI Deliverables:** Power BI-ready CSV, DAX measures, `Dim_Date` model instructions, 5-page build plan, and `theme.json` in `powerbi/`.
 
 ---
@@ -42,7 +43,7 @@ sales-transaction-data-analytics-dashboard/
 ├── app/
 │   └── streamlit_app.py            # Optional alternative Streamlit dashboard
 ├── analysis/                       # 21 exported CSV result tables + analysis_summary.md
-├── dashboard/                      # Placeholder (.gitkeep) for Power BI .pbix
+├── dashboard/                      # Pending Power BI .pbix (placeholder .gitkeep)
 ├── data/
 │   ├── raw/                        # Original immutable CSV
 │   ├── cleaned/                    # cleaned_sales_transactions.csv + cleaning_log.md
@@ -54,7 +55,7 @@ sales-transaction-data-analytics-dashboard/
 │   ├── dax_measures.md             # Working DAX measures & Dim_Date setup
 │   ├── page_plan.md                # 5-page Power BI visual & slicer blueprint
 │   └── theme.json                  # Importable Power BI theme
-├── report/                         # Placeholder (.gitkeep) for final Word report
+├── report/                         # Project Word report (.docx)
 ├── src/
 │   ├── config.py                   # Centralized paths, palette, canonical mappings
 │   ├── load_data.py                # Step 1: Load, profile, write data_dictionary.md
@@ -118,7 +119,7 @@ The Flask web app includes a top mode switch: **Client Dataset** (default) | **U
 
 ## Trionix Tech Submission Checklist
 
-1. **Power BI Report (`.pbix`):** Build in Power BI Desktop following `powerbi/page_plan.md` & `powerbi/dax_measures.md` and save to `dashboard/Sales_Transaction_Dashboard.pbix`.
+1. **Power BI Report (`.pbix`) — Pending:** Build in Power BI Desktop following `powerbi/page_plan.md` & `powerbi/dax_measures.md` and save to `dashboard/Sales_Transaction_Dashboard.pbix`.
 2. **Word Report (`.docx`):** Generated at `report/Sales_Transaction_Data_Analytics_Report.docx` via `python -m src.generate_report`. Insert screenshots of your completed Power BI Desktop pages into Section 11 before final submission.
 3. **Grant Power BI Access:** Publish to Power BI Service (`app.powerbi.com`), click **Share**, add **`hr@trionix.in`**, and grant **Read / View** access.
 4. **Private GitHub Repository & Collaborator:**
