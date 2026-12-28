@@ -21,7 +21,7 @@ A reproducible, end-to-end Python Business Intelligence project that profiles, c
 
 - **Raw Dataset:** `data/raw/Sales_transactions_2022_2025.csv` (`18,045` raw rows x `36` columns; `2022-01-01` to `2025-12-31`, never modified).
 - **Cleaned Dataset:** `data/cleaned/cleaned_sales_transactions.csv` (`18,000` rows x `43` columns after removing `45` exact duplicate rows and adding calendar/DQ flags).
-- **Python Stack:** `pandas`, `numpy`, `matplotlib`, `seaborn`, `plotly`, `streamlit`.
+- **Python Stack:** `flask`, `pandas`, `numpy`, `matplotlib`, `seaborn`, `plotly`, `streamlit` (optional legacy preview).
 - **BI Deliverables:** Power BI-ready CSV, DAX measures, `Dim_Date` model instructions, 5-page build plan, and `theme.json` in `powerbi/`.
 
 ---
@@ -32,8 +32,15 @@ A reproducible, end-to-end Python Business Intelligence project that profiles, c
 sales-transaction-data-analytics-dashboard/
 ├── .streamlit/
 │   └── config.toml                 # Light navy/blue/teal Streamlit theme
+├── app.py                          # Main Flask web app (http://127.0.0.1:5000)
+├── web/
+│   ├── templates/
+│   │   └── index.html              # Single-page 5-view HTML dashboard
+│   └── static/
+│       ├── style.css               # Navy/blue/teal responsive styling
+│       └── script.js               # Vanilla JS + Chart.js + API client
 ├── app/
-│   └── streamlit_app.py            # 5-page interactive Streamlit dashboard
+│   └── streamlit_app.py            # Optional alternative Streamlit dashboard
 ├── analysis/                       # 21 exported CSV result tables + analysis_summary.md
 ├── dashboard/                      # Placeholder (.gitkeep) for Power BI .pbix
 ├── data/
@@ -64,6 +71,17 @@ sales-transaction-data-analytics-dashboard/
 
 ---
 
+## "Upload Your Data" Mode (Custom Datasets)
+
+The Flask web app includes a top mode switch: **Client Dataset** (default) | **Upload Your Data**.
+
+- Drag-and-drop or browse any `.csv`, `.xlsx`, or `.xls` file (up to 50 MB). Excel files include a sheet selector.
+- Automatic generic cleaning (`src/generic_analyzer.py`): standardizes column names, drops fully empty rows/columns, removes exact duplicates, strips currency/thousands separators on numeric columns, parses dates, unifies text casing, preserves numeric nulls, and fills missing categories with `Unknown`.
+- Automatic column role detection with a user-editable mapping panel (**Date**, **Sales/Revenue**, **Quantity**, **Profit**, **Cost**, **Order ID**, **Customer ID**, **Product**, and category columns).
+- Isolated per-session storage in memory (never overwrites or modifies the client dataset); includes **Download Cleaned CSV**, **Download Answers (.md)**, and **Clear Dataset** / **Back to Client Dataset**.
+
+---
+
 ## How to Run
 
 1. **Install dependencies:**
@@ -76,7 +94,12 @@ sales-transaction-data-analytics-dashboard/
    python main.py
    ```
 
-3. **Launch the interactive Streamlit dashboard:**
+3. **Launch the main Flask web dashboard** (opens automatically at `http://127.0.0.1:5000`, or the next free port if 5000 is busy):
+   ```bash
+   python app.py
+   ```
+
+4. *(Optional)* **Launch the alternative Streamlit dashboard:**
    ```bash
    streamlit run app/streamlit_app.py
    ```
@@ -90,3 +113,15 @@ sales-transaction-data-analytics-dashboard/
 - **Revenue Leakage:** `$1,105,319.32` across `Returned` (`$711,969.75`) and `Cancelled` (`$393,349.57`) order statuses (`Net Sales = $7,128,771.28`).
 - **Return Rate:** `10.41%` (`1,873` of `18,000` transactions via `Return_Flag == 'Yes'`), led by `Late Delivery` (`17.67%` of returns) and `Wrong Item` (`16.92%`).
 - **Key Data Quality Finding:** `3,052` distinct `Order_ID` values repeat across multiple `Customer_ID`s (documented in `data/cleaned/cleaning_log.md`).
+
+---
+
+## Trionix Tech Submission Checklist
+
+1. **Power BI Report (`.pbix`):** Build in Power BI Desktop following `powerbi/page_plan.md` & `powerbi/dax_measures.md` and save to `dashboard/Sales_Transaction_Dashboard.pbix`.
+2. **Word Report (`.docx`):** Generated at `report/Sales_Transaction_Data_Analytics_Report.docx` via `python -m src.generate_report`. Insert screenshots of your completed Power BI Desktop pages into Section 11 before final submission.
+3. **Grant Power BI Access:** Publish to Power BI Service (`app.powerbi.com`), click **Share**, add **`hr@trionix.in`**, and grant **Read / View** access.
+4. **Private GitHub Repository & Collaborator:**
+   - Keep the repository **Private** (do not publish company data publicly unless authorized).
+   - Go to **Settings > Collaborators > Add people** and invite **`Trionix-Tech`** (`https://github.com/Trionix-Tech`).
+   - Submit the repository link via the Trionix Tech Community Project Registration Form.

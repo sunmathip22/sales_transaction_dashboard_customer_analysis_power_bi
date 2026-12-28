@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sales Transaction Data Analytics Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="mode-switch-bar" role="region" aria-label="Dashboard Mode Switch">
+    <div class="mode-switch-inner">
+      <button type="button" class="mode-btn active" id="modeClientBtn" data-mode="client">Client Dataset</button>
+      <button type="button" class="mode-btn" id="modeUploadBtn" data-mode="upload">Upload Your Data</button>
+    </div>
+    <span class="mode-hint" id="modeHint">Default: 2022–2025 Client Sales Transactions</span>
+  </div>
+
+  <div class="app-shell" id="clientShell">
+    <!-- Left Navy Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">SA</div>
+        <div>
+          <div class="brand-title">Sales Analytics</div>
+          <div class="brand-subtitle">2022–2025 Dashboard</div>
+        </div>
+      </div>
+
+      <nav class="nav-menu" aria-label="Dashboard Pages">
+        <button class="nav-item active" data-page="overview">
+          <span class="nav-dot"></span>
+          <span>Executive Overview</span>
+        </button>
+        <button class="nav-item" data-page="channel">
+          <span class="nav-dot"></span>
+          <span>Sales Channel Analysis</span>
+        </button>
+        <button class="nav-item" data-page="segment">
+          <span class="nav-dot"></span>
+          <span>Customer Segment Analysis</span>
+        </button>
+        <button class="nav-item" data-page="product-region">
+          <span class="nav-dot"></span>
+          <span>Product &amp; Region Analysis</span>
+        </button>
+        <button class="nav-item" data-page="operations">
+          <span class="nav-dot"></span>
+          <span>Operations &amp; Returns</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="record-badge" id="recordCountBadge">Loading data...</div>
+        <button class="btn btn-download" id="downloadCsvBtn" type="button">
+          Download Filtered CSV
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <!-- Persistent Top Filter Bar -->
+      <header class="filter-bar">
+        <div class="filter-group">
+          <div class="slicer" data-filter="year">
+            <label>Year</label>
+            <button type="button" class="slicer-btn" aria-haspopup="listbox" aria-expanded="false">
+              <span class="slicer-text">All Years</span>
+              <span class="slicer-caret">▾</span>
+            </button>
+            <div class="slicer-dropdown" role="listbox"></div>
+          </div>
+
+          <div class="slicer" data-filter="month">
+            <label>Month</label>
+            <button type="button" class="slicer-btn" aria-haspopup="listbox" aria-expanded="false">
+              <span class="slicer-text">All Months</span>
+              <span class="slicer-caret">▾</span>
+            </button>
+            <div class="slicer-dropdown" role="listbox"></div>
+          </div>
+
+          <div class="slicer" data-filter="gender">
+            <label>Gender</label>
+            <button type="button" class="slicer-btn" aria-haspopup="listbox" aria-expanded="false">
+              <span class="slicer-text">All Genders</span>
+              <span class="slicer-caret">▾</span>
+            </button>
+            <div class="slicer-dropdown" role="listbox"></div>
+          </div>
+
+          <div class="slicer" data-filter="segment">
+            <label>Customer Segment</label>
+            <button type="button" class="slicer-btn" aria-haspopup="listbox" aria-expanded="false">
+              <span class="slicer-text">All Segments</span>
+              <span class="slicer-caret">▾</span>
+            </button>
+            <div class="slicer-dropdown" role="listbox"></div>
+          </div>
+
+          <div class="slicer" data-filter="channel">
+            <label>Sales Channel</label>
+            <button type="button" class="slicer-btn" aria-haspopup="listbox" aria-expanded="false">
+              <span class="slicer-text">All Channels</span>
+              <span class="slicer-caret">▾</span>
+            </button>
+            <div class="slicer-dropdown" role="listbox"></div>
+          </div>
+        </div>
+
+        <button class="btn btn-reset" id="resetFiltersBtn" type="button">Reset Filters</button>
+      </header>
+
+      <main class="content">
+        <div class="status-banner warning" id="emptyStateBanner" hidden>
+          No transactions match the selected filters. Adjust a slicer or click <strong>Reset Filters</strong> to restore all data.
+        </div>
+        <div class="status-banner error" id="errorBanner" hidden></div>
+
+        <!-- PAGE 1: Executive Overview -->
+        <section class="page active" id="page-overview">
+          <div class="page-header">
+            <div>
+              <h1>Executive Sales Overview</h1>
+              <p class="page-subtitle">High-level sales, order volume, customer reach, and revenue trends (2022–2025)</p>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Total Sales</div>
+              <div class="kpi-value" id="kpiTotalSales">$0.00</div>
+              <div class="kpi-sub" id="kpiProfitMargin">Profit Margin: 0.00%</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Total Orders</div>
+              <div class="kpi-value" id="kpiTotalOrders">0</div>
+              <div class="kpi-sub" id="kpiTransactions">0 line items</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Total Customers</div>
+              <div class="kpi-value" id="kpiTotalCustomers">0</div>
+              <div class="kpi-sub">Distinct active buyers</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Average Order Value</div>
+              <div class="kpi-value" id="kpiAov">$0.00</div>
+              <div class="kpi-sub" id="kpiNetSales">Net Sales: $0.00</div>
+            </div>
+          </div>
+
+          <div class="client-answers-grid">
+            <div class="answer-card">
+              <div class="answer-tag">Client Q3 — Top Sales Channel</div>
+              <div class="answer-title" id="overviewTopChannel">—</div>
+              <div class="answer-detail" id="overviewTopChannelDetail">—</div>
+            </div>
+            <div class="answer-card">
+              <div class="answer-tag">Client Q4 — Best Customer Segment</div>
+              <div class="answer-title" id="overviewTopSegment">—</div>
+              <div class="answer-detail" id="overviewTopSegmentDetail">—</div>
+            </div>
+          </div>
+
+          <div class="answer-box" id="overviewAnswersText">
+            Loading verified answers to all 4 client questions...
+          </div>
+
+          <div class="chart-card full-width">
+            <div class="chart-header">
+              <h2>Sales Trend Over Time</h2>
+              <div class="toggle-group" role="group" aria-label="Trend Granularity">
+                <button type="button" class="toggle-btn active" data-trend="monthly">Monthly</button>
+                <button type="button" class="toggle-btn" data-trend="yearly">Yearly</button>
+              </div>
+            </div>
+            <div class="chart-wrap tall">
+              <canvas id="chartOverviewTrend"></canvas>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="chart-card">
+              <div class="chart-header"><h2>Sales by Channel</h2></div>
+              <div class="chart-wrap"><canvas id="chartOverviewChannel"></canvas></div>
+            </div>
+            <div class="chart-card">
+              <div class="chart-header"><h2>Sales by Customer Segment</h2></div>
+              <div class="chart-wrap"><canvas id="chartOverviewSegment"></canvas></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 2: Sales Channel Analysis -->
+        <section class="page" id="page-channel">
+          <div class="page-header">
+            <div>
+              <h1>Sales Channel Analysis</h1>
+              <p class="page-subtitle">Revenue contribution, multi-year growth, and segment mix across sales channels</p>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card highlight">
+              <div class="kpi-label">Top Channel (Q3)</div>
+              <div class="kpi-value" id="chTopName">—</div>
+              <div class="kpi-sub" id="chTopRank">Rank #1</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Top Channel Sales</div>
+              <div class="kpi-value" id="chTopSales">$0.00</div>
+              <div class="kpi-sub" id="chTopShare">0.00% share</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Top Channel Orders</div>
+              <div class="kpi-value" id="chTopOrders">0</div>
+              <div class="kpi-sub" id="chTopAov">AOV: $0.00</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Top Channel Profit</div>
+              <div class="kpi-value" id="chTopProfit">$0.00</div>
+              <div class="kpi-sub" id="chTopMargin">Margin: 0.00%</div>
+            </div>
+          </div>
+
+          <div class="answer-box" id="channelAnswerBox">—</div>
+
+          <div class="grid-2">
+            <div class="chart-card">
+              <div class="chart-header"><h2>Channel Sales Comparison</h2></div>
+              <div class="chart-wrap"><canvas id="chartChannelComp"></canvas></div>
+            </div>
+            <div class="chart-card">
+              <div class="chart-header"><h2>Channel Sales Trend by Year</h2></div>
+              <div class="chart-wrap"><canvas id="chartChannelYear"></canvas></div>
+            </div>
+          </div>
+
+          <div class="chart-card full-width">
+            <div class="chart-header"><h2>Sales Channel Mix by Customer Segment</h2></div>
+            <div class="chart-wrap tall"><canvas id="chartChannelSegment"></canvas></div>
+          </div>
+        </section>
+
+        <!-- PAGE 3: Customer Segment Analysis -->
+        <section class="page" id="page-segment">
+          <div class="page-header">
+            <div>
+              <h1>Customer Segment &amp; Demographic Analysis</h1>
+              <p class="page-subtitle">Segment profitability, customer counts, gender split, age bands, and AOV comparison</p>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card highlight">
+              <div class="kpi-label">Best Segment (Q4)</div>
+              <div class="kpi-value" id="segTopName">—</div>
+              <div class="kpi-sub" id="segTopRank">Rank #1</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Segment Sales</div>
+              <div class="kpi-value" id="segTopSales">$0.00</div>
+              <div class="kpi-sub" id="segTopShare">0.00% share</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Segment Customers</div>
+              <div class="kpi-value" id="segTopCustomers">0</div>
+              <div class="kpi-sub" id="segTopOrders">0 orders</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Segment Profit</div>
+              <div class="kpi-value" id="segTopProfit">$0.00</div>
+              <div class="kpi-sub" id="segTopMarginAov">Margin: 0.00% | AOV: $0.00</div>
+            </div>
+          </div>
+
+          <div class="answer-box" id="segmentAnswerBox">—</div>
+
+          <div class="grid-2">
+            <div class="chart-card">
+              <div class="chart-header"><h2>Sales by Customer Segment</h2></div>
+              <div class="chart-wrap"><canvas id="chartSegmentSales"></canvas></div>
+            </div>
+            <div class="chart-card">
+              <div class="chart-header"><h2>Distinct Customers per Segment</h2></div>
+              <div class="chart-wrap"><canvas id="chartSegmentCustomers"></canvas></div>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="chart-card">
+              <div class="chart-header"><h2>Sales Split by Gender</h2></div>
+              <div class="chart-wrap"><canvas id="chartGenderSplit"></canvas></div>
+            </div>
+            <div class="chart-card">
+              <div class="chart-header"><h2>Sales by Age Group</h2></div>
+              <div class="chart-wrap"><canvas id="chartAgeGroup"></canvas></div>
+            </div>
+            <div class="chart-card">
+              <div class="chart-header"><h2>Average Order Value by Segment</h2></div>
+              <div class="chart-wrap"><canvas id="chartSegmentAov"></canvas></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 4: Product & Region Analysis -->
+        <section class="page" id="page-product-region">
+          <div class="page-header">
+            <div>
+              <h1>Product Portfolio &amp; Geographic Performance</h1>
+              <p class="page-subtitle">Category performance, top 10 revenue SKUs, country/region sales, and store leaderboard</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="chart-card">
+              <div class="chart-header"><h2>Sales by Product Category</h2></div>
+              <div class="chart-wrap"><canvas id="chartCategorySales"></canvas></div>
+            </div>
+            <div class="chart-card">
+              <div class="chart-header"><h2>Top 10 Products by Total Sales</h2></div>
+              <div class="chart-wrap tall"><canvas id="chartTopProducts"></canvas></div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="chart-card">
+              <div class="chart-header"><h2>Sales by Country</h2></div>
+              <div class="chart-wrap"><canvas id="chartCountrySales"></canvas></div>
+            </div>
+            <div class="chart-card">
+              <div class="chart-header"><h2>Sales by Region</h2></div>
+              <div class="chart-wrap tall"><canvas id="chartRegionSales"></canvas></div>
+            </div>
+          </div>
+
+          <div class="chart-card full-width">
+            <div class="chart-header"><h2>Store Performance Leaderboard</h2></div>
+            <div class="table-wrap">
+              <table class="data-table" id="storeTable">
+                <thead>
+                  <tr>
+                    <th>Rank</th>
+                    <th>Store Name</th>
+                    <th>Country</th>
+                    <th>Region</th>
+                    <th>City</th>
+                    <th class="num">Orders</th>
+                    <th class="num">Total Sales</th>
+                    <th class="num">Share %</th>
+                    <th class="num">Total Profit</th>
+                    <th class="num">Margin %</th>
+                    <th class="num">Return Rate %</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 5: Operations & Returns -->
+        <section class="page" id="page-operations">
+          <div class="page-header">
+            <div>
+              <h1>Operations, Fulfillment &amp; Returns</h1>
+              <p class="page-subtitle">Order status revenue impact, return reasons, shipping delivery days, and payment mix</p>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Net Realized Sales</div>
+              <div class="kpi-value" id="opsNetSales">$0.00</div>
+              <div class="kpi-sub">Excludes Cancelled &amp; Returned</div>
+            </div>
+            <div class="kpi-card danger">
+              <div class="kpi-label">Lost Revenue (Status)</div>
+              <div class="kpi-value" id="opsLostRevenue">$0.00</div>
+              <div class="kpi-sub">Cancelled + Returned statuses</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Return Rate</div>
+              <div class="kpi-value" id="opsReturnRate">0.00%</div>
+              <div class="kpi-sub" id="opsReturnedCount">0 returned items</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Avg Delivery Days</div>
+              <div class="kpi-value" id="opsAvgDelivery">0.00 d</div>
+              <div class="kpi-sub">Non-null delivery records</div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="chart-card">
+              <div class="chart-header"><h2>Order Status Sales Split</h2></div>
+              <div class="chart-wrap"><canvas id="chartOrderStatus"></canvas></div>
+            </div>
+            <div class="chart-card">
+              <div class="chart-header"><h2>Return Reasons Breakdown</h2></div>
+              <div class="chart-wrap"><canvas id="chartReturnReasons"></canvas></div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="chart-card">
+              <div class="chart-header"><h2>Average Delivery Days by Shipping Method</h2></div>
+              <div class="chart-wrap"><canvas id="chartDeliveryDays"></canvas></div>
+            </div>
+            <div class="chart-card">
+              <div class="chart-header"><h2>Sales Share by Payment Method</h2></div>
+              <div class="chart-wrap"><canvas id="chartPaymentMethod"></canvas></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Upload Your Data Mode Shell (Completely isolated from Client Dataset) -->
+  <div class="app-shell" id="uploadShell" hidden>
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">UP</div>
+        <div>
+          <div class="brand-title">Custom Data</div>
+          <div class="brand-subtitle">Auto-Analytics Mode</div>
+        </div>
+      </div>
+
+      <nav class="nav-menu" aria-label="Upload Mode Pages">
+        <button class="upload-nav-item active" data-upage="setup">
+          <span class="nav-dot"></span>
+          <span>Upload &amp; Map Columns</span>
+        </button>
+        <button class="upload-nav-item" data-upage="overview" disabled>
+          <span class="nav-dot"></span>
+          <span>Overview</span>
+        </button>
+        <button class="upload-nav-item" data-upage="trends" disabled>
+          <span class="nav-dot"></span>
+          <span>Trends</span>
+        </button>
+        <button class="upload-nav-item" data-upage="breakdowns" disabled>
+          <span class="nav-dot"></span>
+          <span>Breakdowns</span>
+        </button>
+        <button class="upload-nav-item" data-upage="quality" disabled>
+          <span class="nav-dot"></span>
+          <span>Data Quality</span>
+        </button>
+        <button class="upload-nav-item" data-upage="answers" disabled>
+          <span class="nav-dot"></span>
+          <span>Answers &amp; Insights</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="record-badge" id="uploadRecordBadge">No file uploaded</div>
+        <button class="btn btn-download" id="uploadDownloadCsvBtn" type="button" disabled>
+          Download Cleaned CSV
+        </button>
+        <button class="btn btn-secondary-dark" id="uploadDownloadMdBtn" type="button" disabled>
+          Download Answers (.md)
+        </button>
+        <button class="btn btn-back-client" id="backToClientBtn" type="button">
+          ← Back to Client Dataset
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <!-- Dynamic Filter Bar for Uploaded Dataset -->
+      <header class="filter-bar" id="uploadFilterBar" hidden>
+        <div class="filter-group" id="uploadFilterGroup"></div>
+        <div class="filter-actions-right">
+          <button class="btn btn-reset" id="uploadResetFiltersBtn" type="button">Reset Filters</button>
+          <button class="btn btn-danger-outline" id="uploadResetDataBtn" type="button">Clear Dataset</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="status-banner warning" id="uploadEmptyBanner" hidden>
+          No rows match your current filter selection. Adjust a filter or click <strong>Reset Filters</strong>.
+        </div>
+        <div class="status-banner error" id="uploadErrorBanner" hidden></div>
+        <div class="status-banner warning" id="uploadSkippedBanner" hidden></div>
+
+        <!-- UPLOAD PAGE 0: Upload & Mapping -->
+        <section class="upage active" id="upage-setup">
+          <div class="page-header">
+            <div>
+              <h1>Upload Your Sales Dataset</h1>
+              <p class="page-subtitle">Drag and drop any CSV or Excel file (.csv, .xlsx, .xls — max 50 MB) to auto-clean, detect columns, and generate a full dashboard.</p>
+            </div>
+          </div>
+
+          <div class="upload-dropzone" id="uploadDropzone">
+            <div class="upload-icon">⬆</div>
+            <div class="upload-title">Drag &amp; drop your file here</div>
+            <div class="upload-subtitle">Supports .csv (UTF-8 / Latin-1, auto delimiter), .xlsx, and .xls up to 50 MB</div>
+            <label class="btn btn-primary upload-browse-btn" for="uploadFileInput">Browse Files</label>
+            <input type="file" id="uploadFileInput" accept=".csv,.xlsx,.xls" hidden />
+            <div class="upload-status" id="uploadProgressText"></div>
+          </div>
+
+          <div class="chart-card full-width" id="excelSheetCard" hidden>
+            <div class="chart-header">
+              <h2>Select Excel Sheet</h2>
+              <div class="sheet-controls">
+                <select id="excelSheetSelect" class="form-select"></select>
+                <button type="button" class="btn btn-primary" id="loadSheetBtn">Load Sheet</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="chart-card full-width" id="uploadPreviewCard" hidden>
+            <div class="chart-header">
+              <h2>File Preview (First 10 Rows)</h2>
+              <span class="preview-meta" id="uploadPreviewMeta"></span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="uploadPreviewTable">
+                <thead></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="chart-card full-width" id="uploadMappingCard" hidden>
+            <div class="chart-header">
+              <h2>Detected Column Mapping</h2>
+              <button type="button" class="btn btn-primary" id="generateDashboardBtn">Generate Dashboard</button>
+            </div>
+            <p class="page-subtitle" style="margin-bottom: 14px;">Review the auto-detected roles below. Adjust any dropdown if needed, then click <strong>Generate Dashboard</strong>.</p>
+            <div class="mapping-grid" id="mappingDropdowns"></div>
+            <div class="mapping-cats">
+              <div class="mapping-label">Category Columns (used for Breakdowns &amp; up to 4 auto filters)</div>
+              <div class="mapping-cats-list" id="mappingCategories"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- UPLOAD PAGE 1: Overview -->
+        <section class="upage" id="upage-overview">
+          <div class="page-header">
+            <div>
+              <h1 id="uOverviewTitle">Dataset Overview</h1>
+              <p class="page-subtitle">Automatically computed KPIs based on your mapped column roles</p>
+            </div>
+          </div>
+          <div class="kpi-grid" id="uKpiGrid"></div>
+          <div class="grid-2" id="uOverviewCharts">
+            <div class="chart-card">
+              <div class="chart-header"><h2>Sales Trend</h2></div>
+              <div class="chart-wrap"><canvas id="uChartOverviewTrend"></canvas></div>
+            </div>
+            <div class="chart-card">
+              <div class="chart-header"><h2 id="uOverviewCatTitle">Primary Category Breakdown</h2></div>
+              <div class="chart-wrap"><canvas id="uChartOverviewCat"></canvas></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- UPLOAD PAGE 2: Trends -->
+        <section class="upage" id="upage-trends">
+          <div class="page-header">
+            <div>
+              <h1>Time Trends &amp; Growth</h1>
+              <p class="page-subtitle">Monthly and yearly trajectories with period-over-period growth %</p>
+            </div>
+          </div>
+          <div class="chart-card full-width">
+            <div class="chart-header"><h2>Monthly Trend (YYYY-MM)</h2></div>
+            <div class="chart-wrap tall"><canvas id="uChartMonthlyTrend"></canvas></div>
+          </div>
+          <div class="chart-card full-width">
+            <div class="chart-header"><h2>Yearly Trend &amp; YoY Growth %</h2></div>
+            <div class="chart-wrap"><canvas id="uChartYearlyTrend"></canvas></div>
+          </div>
+        </section>
+
+        <!-- UPLOAD PAGE 3: Breakdowns -->
+        <section class="upage" id="upage-breakdowns">
+          <div class="page-header">
+            <div>
+              <h1>Category Breakdowns &amp; Top Performers</h1>
+              <p class="page-subtitle">Bar and share charts for every detected category column, plus Top 10 items</p>
+            </div>
+          </div>
+          <div class="chart-card full-width" id="uTopItemsCard" hidden>
+            <div class="chart-header"><h2 id="uTopItemsTitle">Top 10</h2></div>
+            <div class="chart-wrap tall"><canvas id="uChartTopItems"></canvas></div>
+          </div>
+          <div id="uBreakdownChartsContainer"></div>
+        </section>
+
+        <!-- UPLOAD PAGE 4: Data Quality -->
+        <section class="upage" id="upage-quality">
+          <div class="page-header">
+            <div>
+              <h1>Data Quality &amp; Cleaning Summary</h1>
+              <p class="page-subtitle">Automated cleaning steps applied to your uploaded file (original client dataset untouched)</p>
+            </div>
+          </div>
+          <div class="kpi-grid" id="uDqKpiGrid"></div>
+          <div class="grid-2">
+            <div class="chart-card">
+              <div class="chart-header"><h2>Conversions &amp; Standardization</h2></div>
+              <div id="uDqConversions" class="dq-details"></div>
+            </div>
+            <div class="chart-card">
+              <div class="chart-header"><h2>Missing Values (Before vs After Cleaning)</h2></div>
+              <div class="table-wrap">
+                <table class="data-table" id="uDqMissingTable">
+                  <thead>
+                    <tr><th>Column</th><th class="num">Missing Before</th><th class="num">Missing After</th></tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- UPLOAD PAGE 5: Answers & Insights -->
+        <section class="upage" id="upage-answers">
+          <div class="page-header">
+            <div>
+              <h1>Auto-Generated Answers &amp; Insights</h1>
+              <p class="page-subtitle">Plain-English findings derived strictly from your uploaded dataset</p>
+            </div>
+            <div class="filter-actions-right">
+              <button class="btn btn-primary" id="uAnswersDownloadMd" type="button">Download Answers (.md)</button>
+            </div>
+          </div>
+          <div class="answer-box" id="uSummaryParagraph"></div>
+          <div class="grid-2">
+            <div class="chart-card">
+              <div class="chart-header"><h2>Direct Answers</h2></div>
+              <div id="uAnswersList" class="qa-list"></div>
+            </div>
+            <div class="chart-card">
+              <div class="chart-header"><h2>Key Insights</h2></div>
+              <ol id="uInsightsList" class="insights-list"></ol>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+  <script src="{{ url_for('static', filename='upload.js') }}"></script>
+</body>
+</html>

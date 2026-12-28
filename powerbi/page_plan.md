@@ -91,3 +91,16 @@
 5. **[1:00–1:40]** Build Pages 1–5 using the visual specs above; place the 5 slicers on Page 1 first, copy-paste across Pages 2–5, and enable **Sync Slicers** for all pages.
 6. **[1:40–1:55]** Add the **Reset Filters** bookmark + button, configure Drill-Through page and hover tooltips, and verify alignment/labels.
 7. **[1:55–2:00]** Save `.pbix` into `dashboard/`.
+
+---
+
+## Trionix Tech Submission & Sharing Instructions
+- **Share Power BI Dashboard with `hr@trionix.in`:**
+  1. In Power BI Desktop, click **Home > Publish** and choose your Power BI Service workspace.
+  2. Open [app.powerbi.com](https://app.powerbi.com), open the published report, and click **Share**.
+  3. Enter **`hr@trionix.in`**, grant **View / Read** access, and click **Grant access**.
+- **GitHub Repository (`Trionix-Tech` Collaborator):**
+  1. Create a **Private** repository on GitHub (keep company data private unless public sharing is authorized).
+  2. Push this complete project folder (including your `.pbix` in `dashboard/` and the Word report in `report/`).
+  3. Go to **Settings > Collaborators > Add people**, enter **`Trionix-Tech`** (`https://github.com/Trionix-Tech`), and send the invite.
+  4. Submit your repository URL through the Trionix Tech Community Project Registration Form.
