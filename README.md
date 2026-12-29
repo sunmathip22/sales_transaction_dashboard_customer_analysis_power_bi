@@ -120,7 +120,7 @@ The Flask web app includes a top mode switch: **Client Dataset** (default) | **U
 ## Trionix Tech Submission Checklist
 
 1. **Power BI Report (`.pbix`) — Pending:** Build in Power BI Desktop following `powerbi/page_plan.md` & `powerbi/dax_measures.md` and save to `dashboard/Sales_Transaction_Dashboard.pbix`.
-2. **Word Report (`.docx`):** Generated at `report/Sales_Transaction_Data_Analytics_Report.docx` via `python -m src.generate_report`. Insert screenshots of your completed Power BI Desktop pages into Section 11 before final submission.
+2. **Word Report (`.docx`):** Included at `report/Major_Project_Report_Sales_Analytics.docx`.
 3. **Grant Power BI Access:** Publish to Power BI Service (`app.powerbi.com`), click **Share**, add **`hr@trionix.in`**, and grant **Read / View** access.
 4. **Private GitHub Repository & Collaborator:**
    - Keep the repository **Private** (do not publish company data publicly unless authorized).
